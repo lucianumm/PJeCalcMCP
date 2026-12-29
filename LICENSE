@@ -1,0 +1,52 @@
+Licença de Uso do PJe-Calc MCP
+Versão 1, de 28/12/2026
+SPDX-License-Identifier: LicenseRef-PJeCalcMCP
+
+Copyright (C) 2026 Lucianum (https://github.com/lucianumm). Todos os direitos reservados.
+Contato: contato@lumenaxis.dev.br · Instagram @lucianum
+
+O PJe-Calc MCP NÃO é software livre nem de código aberto. Estar publicado na internet não
+autoriza o uso.
+
+1. O que é preciso para usar
+   O uso depende de autorização do titular: um PDF em nome da pessoa, assinado com o certificado
+   digital do titular e registrado no programa.
+   a) Uso profissional remunerado: autorização paga (TERMOS-LICENCA-COMERCIAL.md).
+   b) Uso não comercial (estudo, pesquisa, ensino, órgãos públicos e entidades beneficentes):
+      autorização gratuita, concedida a pedido, a critério do titular.
+   c) Revenda, oferta a terceiros e integração a produtos: contrato próprio.
+
+2. O que é permitido sem autorização
+   Baixar o pacote publicado pelo titular, guardar uma cópia, ler os arquivos abertos e instalar o
+   programa para registrar uma autorização.
+
+3. O que é proibido, com ou sem autorização
+   a) vender, alugar, emprestar, ceder, sublicenciar ou redistribuir o programa, modificado ou não,
+      salvo indicar o endereço oficial (https://github.com/lucianumm/PJeCalcMCP);
+   b) contornar, desativar ou simular a ativação; decifrar, extrair ou divulgar o motor do programa
+      (server/nucleo.bin) ou a chave dele, à mão, por outro programa ou com assistente de IA;
+   c) remover, alterar ou ocultar os avisos de autoria, de licença e de contato;
+   d) usar o programa, os modelos, os guias ou os exemplos para criar produto concorrente ou para
+      treinar modelos de IA;
+   e) apresentar o programa, ou parte dele, como de outra autoria;
+   f) usar a autorização de outra pessoa ou alterar o arquivo dela.
+   Ficam ressalvados os atos que a lei permite independentemente de autorização (Lei 9.609/1998,
+   art. 6º).
+
+4. Fim da permissão
+   O descumprimento encerra a permissão de uso. A violação de direitos de autor de programa de
+   computador é crime (Lei 9.609/1998, art. 12) e gera indenização. Remover avisos ou contornar
+   proteção técnica gera responsabilidade própria (Lei 9.610/1998, art. 107).
+
+5. Versões anteriores
+   As versões publicadas antes da 2.16.0-mcp.24 seguem a licença que acompanhou cada uma. Esta
+   licença vale para a 2.16.0-mcp.24 e as seguintes.
+
+6. Componentes de terceiros
+   Os componentes em server/node_modules, também presentes no motor, pertencem aos autores deles e
+   seguem as próprias licenças, que acompanham o pacote. O PJe-Calc Cidadão pertence à Justiça do
+   Trabalho e não faz parte deste programa.
+
+7. Garantia
+   Para quem não contratou, o programa é fornecido como está, sem garantia, na extensão permitida
+   pela lei. Quem contrata tem as garantias dos termos da licença comercial.

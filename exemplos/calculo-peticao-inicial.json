@@ -1,0 +1,529 @@
+{
+  "processo": {
+    "regional": "TRT2",
+    "reclamante": {
+      "nome": "Maria de Teste",
+      "cpf": "111.444.777-35"
+    },
+    "reclamado": {
+      "nome": "Empresa Teste Ltda",
+      "cnpj": "11.222.333/0001-81"
+    }
+  },
+  "calculo": {
+    "uf": "SP",
+    "municipio": "São Paulo",
+    "admissao": "2024-02-01",
+    "demissao": "2026-05-31",
+    "ajuizamento": "2026-11-30",
+    "maiorRemuneracao": 2400,
+    "ultimaRemuneracao": 2400,
+    "historicoUltimaRemuneracao": {
+      "criar": false,
+      "_motivo": "os históricos salariais já trazem os salários reais"
+    },
+    "avisoPrevio": {
+      "projetar": true
+    },
+    "comentarios": "Exemplo do MCP: estimativa para petição inicial, com dados fictícios."
+  },
+  "historicosSalariais": [
+    {
+      "nome": "SALÁRIO BASE",
+      "fgts": true,
+      "inss": true,
+      "valores": [
+        {
+          "de": "2024-02",
+          "ate": "2024-12",
+          "valor": 2000
+        },
+        {
+          "de": "2025-01",
+          "ate": "2025-12",
+          "valor": 2200
+        },
+        {
+          "de": "2026-01",
+          "ate": "2026-05",
+          "valor": 2400
+        }
+      ],
+      "origem": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    }
+  ],
+  "verbas": [
+    {
+      "verba": "SALDO DE SALÁRIO",
+      "base": {
+        "historicos": [
+          "SALÁRIO BASE"
+        ]
+      },
+      "origem": "P1"
+    },
+    {
+      "verba": "AVISO PRÉVIO",
+      "origem": "P2"
+    },
+    {
+      "verba": "13º SALÁRIO",
+      "base": {
+        "historicos": [
+          "SALÁRIO BASE"
+        ]
+      },
+      "periodo": {
+        "inicio": "2026-01-01",
+        "fim": "2026-05-31"
+      },
+      "origem": "P3"
+    },
+    {
+      "verba": "FÉRIAS + 1/3",
+      "ocorrencias": [
+        {
+          "aquisitivo": "2024/2025",
+          "ativo": false
+        }
+      ],
+      "origem": "P4"
+    },
+    {
+      "verba": "HORAS EXTRAS 50%",
+      "base": {
+        "historicos": [
+          "SALÁRIO BASE"
+        ]
+      },
+      "quantidade": 30,
+      "repousoMajorado": true,
+      "fgtsNosReflexos": true,
+      "reflexos": [
+        "13º SALÁRIO SOBRE HORAS EXTRAS 50%",
+        "AVISO PRÉVIO SOBRE HORAS EXTRAS 50%",
+        "FÉRIAS + 1/3 SOBRE HORAS EXTRAS 50%",
+        "REPOUSO SEMANAL REMUNERADO E FERIADO SOBRE HORAS EXTRAS 50%"
+      ],
+      "origem": "P5"
+    },
+    {
+      "verba": "MULTA DO ARTIGO 477 DA CLT",
+      "origem": "P6"
+    },
+    {
+      "verba": "INDENIZAÇÃO POR DANO MORAL",
+      "valor": 8000,
+      "data": "2026-05-31",
+      "proporcionalizar": false,
+      "origem": "P8"
+    }
+  ],
+  "fgts": {
+    "multa": true,
+    "percentualMulta": 40
+  },
+  "honorarios": [
+    {
+      "tipo": "SUCUMBENCIAIS",
+      "descricao": "Honorários advocatícios sucumbenciais",
+      "devedor": "RECLAMADO",
+      "credor": {
+        "nome": "Advogado de Teste",
+        "cpf": "529.982.247-25"
+      },
+      "percentual": 15,
+      "base": "BRUTO",
+      "origem": "PR4"
+    }
+  ],
+  "ferias": {
+    "periodos": [
+      {
+        "relativa": "2024/2025",
+        "situacao": "GOZADAS",
+        "gozos": [
+          {
+            "inicio": "2025-07-01",
+            "fim": "2025-07-30"
+          }
+        ],
+        "origem": "A1"
+      },
+      {
+        "relativa": "2025/2026",
+        "situacao": "INDENIZADAS"
+      }
+    ]
+  },
+  "correcaoJuros": {
+    "precedentes": [
+      "ADC58",
+      "LEI14905"
+    ],
+    "indice": "IPCAE",
+    "juros": "TRD_SIMPLES",
+    "jurosFasePreJudicial": true,
+    "combinacoesIndice": [
+      {
+        "indice": "IPCA",
+        "aPartirDe": "ajuizamento"
+      }
+    ],
+    "combinacoesJuros": [
+      {
+        "juros": "TAXA_LEGAL",
+        "aPartirDe": "ajuizamento"
+      }
+    ]
+  },
+  "contrato": {
+    "dataLiquidacao": "2026-11-30",
+    "processos": [
+      {
+        "id": "PR0",
+        "relacao": "PRINCIPAL",
+        "fase": "PRE_PROCESSUAL",
+        "trabalho": "PETICAO_INICIAL"
+      }
+    ],
+    "documentos": [
+      {
+        "id": "D1",
+        "tipo": "RELATO_DO_CLIENTE",
+        "identificacao": "Entrevista com a cliente, assinada (fictícia)",
+        "paginas": "1-2",
+        "data": "2026-11-15"
+      },
+      {
+        "id": "D2",
+        "tipo": "CTPS_DIGITAL",
+        "identificacao": "Carteira de trabalho digital (fictícia)",
+        "paginas": "3-4"
+      },
+      {
+        "id": "D3",
+        "tipo": "HOLERITES",
+        "identificacao": "Contracheques 02/2024 a 12/2025 (fictícios)",
+        "paginas": "5-27",
+        "periodo": {
+          "inicio": "2024-02",
+          "fim": "2025-12"
+        }
+      },
+      {
+        "id": "D4",
+        "tipo": "EXTRATO_FGTS",
+        "identificacao": "Extrato analítico do FGTS, sem depósitos (fictício)",
+        "paginas": "28-29",
+        "periodo": {
+          "inicio": "2024-02",
+          "fim": "2026-05"
+        }
+      },
+      {
+        "id": "D5",
+        "tipo": "AVISO_E_RECIBO_DE_FERIAS",
+        "identificacao": "Aviso e recibo das férias 2024/2025 (fictícios)",
+        "paginas": "30"
+      }
+    ],
+    "coleta": [
+      {
+        "id": "C1",
+        "requisito": "JORNADA",
+        "documento": "cartões de ponto",
+        "motivo": "quantidade de horas extras",
+        "status": "SOLICITADO",
+        "observacao": "estão com a empregadora: a inicial pede a exibição"
+      },
+      {
+        "id": "C2",
+        "requisito": "RESCISAO",
+        "documento": "TRCT",
+        "motivo": "verbas pagas na rescisão",
+        "status": "SOLICITADO",
+        "observacao": "a cliente não recebeu o termo nem valores"
+      }
+    ],
+    "leitura": [
+      {
+        "documento": "D1",
+        "classificacao": {
+          "usadas": "1-2"
+        }
+      },
+      {
+        "documento": "D2",
+        "classificacao": {
+          "usadas": "3-4"
+        }
+      },
+      {
+        "documento": "D3",
+        "classificacao": {
+          "usadas": "5-27"
+        },
+        "fechamentos": [
+          {
+            "tipo": "HOLERITE",
+            "referencia": "2024-02 a 2025-12",
+            "ok": true,
+            "detalhe": "proventos − descontos = líquido em todas as competências"
+          }
+        ]
+      },
+      {
+        "documento": "D4",
+        "classificacao": {
+          "usadas": "28-29"
+        },
+        "fechamentos": [
+          {
+            "tipo": "EXTRATO_FGTS",
+            "ok": true,
+            "detalhe": "nenhum depósito"
+          }
+        ]
+      },
+      {
+        "documento": "D5",
+        "classificacao": {
+          "usadas": "30"
+        }
+      }
+    ],
+    "parcelas": [
+      {
+        "id": "P1",
+        "rubrica": "SALDO DE SALÁRIO",
+        "situacao": "PEDIDA",
+        "fundamento": "maio/2026 trabalhado e não pago (CLT, art. 459)",
+        "documento": [
+          "D1",
+          "D2"
+        ],
+        "folha": "fl. 1"
+      },
+      {
+        "id": "P2",
+        "rubrica": "AVISO PRÉVIO",
+        "situacao": "PEDIDA",
+        "fundamento": "dispensa sem justa causa e sem aviso (CLT, art. 487; Lei 12.506/2011)",
+        "documento": [
+          "D1",
+          "D2"
+        ],
+        "folha": "fl. 1"
+      },
+      {
+        "id": "P3",
+        "rubrica": "13º SALÁRIO PROPORCIONAL DE 2026",
+        "situacao": "PEDIDA",
+        "fundamento": "não pago na rescisão (Lei 4.090/1962, art. 3º)",
+        "documento": [
+          "D1",
+          "D2"
+        ],
+        "folha": "fl. 1"
+      },
+      {
+        "id": "P4",
+        "rubrica": "FÉRIAS VENCIDAS E PROPORCIONAIS + 1/3",
+        "situacao": "PEDIDA",
+        "fundamento": "períodos 2025/2026 e 2026/2027 não gozados nem pagos (CLT, arts. 146 e 147)",
+        "documento": [
+          "D1",
+          "D2",
+          "D5"
+        ],
+        "folha": "fls. 1 e 30"
+      },
+      {
+        "id": "P5",
+        "rubrica": "HORAS EXTRAS 50%",
+        "situacao": "PEDIDA",
+        "fundamento": "jornada além da oitava diária, sem pagamento (CF, art. 7º, XIII e XVI)",
+        "documento": [
+          "D1",
+          "D3"
+        ],
+        "folha": "fls. 1-2 e 5-27",
+        "periodo": {
+          "inicio": "2024-02-01",
+          "fim": "2026-05-31"
+        },
+        "reflexos": [
+          "13º SALÁRIO",
+          "AVISO PRÉVIO",
+          "FÉRIAS + 1/3",
+          "REPOUSO SEMANAL REMUNERADO E FERIADO"
+        ],
+        "premissas": [
+          "PR1"
+        ],
+        "justificativaEstimativa": "os cartões de ponto estão com a empregadora, e a petição pede a exibição (CPC, art. 396)"
+      },
+      {
+        "id": "P6",
+        "rubrica": "MULTA DO ARTIGO 477 DA CLT",
+        "situacao": "PEDIDA",
+        "fundamento": "rescisão não paga no prazo (CLT, art. 477, §§ 6º e 8º)",
+        "documento": [
+          "D1",
+          "D2"
+        ],
+        "folha": "fl. 1"
+      },
+      {
+        "id": "P7",
+        "rubrica": "FGTS + 40%",
+        "situacao": "PEDIDA",
+        "fundamento": "depósitos não feitos em todo o contrato (Lei 8.036/1990, arts. 15 e 18)",
+        "documento": "D4",
+        "folha": "fls. 28-29",
+        "naoCalcular": "apurado no bloco fgts (não é verba)"
+      },
+      {
+        "id": "P8",
+        "rubrica": "INDENIZAÇÃO POR DANO MORAL",
+        "situacao": "PEDIDA",
+        "fundamento": "ofensas da chefia diante dos colegas (CLT, art. 223-G)",
+        "documento": "D1",
+        "folha": "fl. 2",
+        "premissas": [
+          "PR3"
+        ],
+        "justificativaEstimativa": "a gravidade da ofensa depende da prova testemunhal"
+      },
+      {
+        "id": "P9",
+        "rubrica": "BAIXA NA CTPS E GUIAS DO SEGURO-DESEMPREGO",
+        "situacao": "PEDIDA",
+        "fundamento": "baixa não anotada e guias não entregues (CLT, arts. 29 e 477)",
+        "documento": [
+          "D1",
+          "D2"
+        ],
+        "folha": "fls. 1 e 3",
+        "naoCalcular": "obrigação de fazer",
+        "valorInformado": 0
+      }
+    ],
+    "afastamentos": [
+      {
+        "id": "A1",
+        "tipo": "FERIAS",
+        "natureza": "GOZO_DOCUMENTADO",
+        "inicio": "2025-07-01",
+        "fim": "2025-07-30",
+        "documento": "D5",
+        "folha": "fl. 30",
+        "trecho": "gozo de 01 a 30/07/2025",
+        "efeito": "EXCLUI_TRABALHO",
+        "premissas": [
+          "PR2"
+        ]
+      }
+    ],
+    "remuneracoes": [
+      {
+        "id": "R1",
+        "componente": "SALARIO_FIXO",
+        "de": "2024-02",
+        "ate": "2024-12",
+        "valor": 2000,
+        "documento": "D3"
+      },
+      {
+        "id": "R2",
+        "componente": "SALARIO_FIXO",
+        "de": "2025-01",
+        "ate": "2025-12",
+        "valor": 2200,
+        "documento": "D3"
+      },
+      {
+        "id": "R3",
+        "componente": "SALARIO_FIXO",
+        "de": "2026-01",
+        "ate": "2026-05",
+        "valor": 2400,
+        "documento": "D2",
+        "folha": "fl. 4"
+      }
+    ],
+    "premissas": [
+      {
+        "id": "PR1",
+        "texto": "30 horas extras por mês em todo o período",
+        "status": "CONTROVERTIDA",
+        "documento": "D1",
+        "folha": "fl. 2",
+        "fundamento": "jornada contada pela cliente; os cartões estão com a empregadora"
+      },
+      {
+        "id": "PR2",
+        "texto": "férias 2024/2025 gozadas de 01 a 30/07/2025",
+        "status": "CONFIRMADA",
+        "documento": "D5",
+        "folha": "fl. 30",
+        "fundamento": "recibo assinado e confirmado pela cliente"
+      },
+      {
+        "id": "PR3",
+        "texto": "valor pedido de dano moral: R$ 8.000,00",
+        "status": "CONFIRMADA",
+        "fundamento": "valor escolhido pelo advogado"
+      },
+      {
+        "id": "PR4",
+        "texto": "honorários de sucumbência de 15%",
+        "status": "CONFIRMADA",
+        "fundamento": "percentual pedido, máximo do art. 791-A da CLT"
+      }
+    ],
+    "revisoesDeAlerta": [
+      {
+        "item": "parcela P5 (HORAS EXTRAS 50%)",
+        "conclusao": "ciente: a estimativa usa o relato da cliente e a petição pede a produção da prova",
+        "fundamento": "fato narrado na entrevista (D1), a provar na instrução",
+        "responsavel": "Usuário de teste (exemplo)"
+      },
+      {
+        "item": "parcela P8 (INDENIZAÇÃO POR DANO MORAL)",
+        "conclusao": "ciente: a estimativa usa o relato da cliente e a petição pede a produção da prova",
+        "fundamento": "fato narrado na entrevista (D1), a provar na instrução",
+        "responsavel": "Usuário de teste (exemplo)"
+      },
+      {
+        "item": "documentação RESCISAO",
+        "conclusao": "ciente: a estimativa usa o relato da cliente e a petição pede a produção da prova",
+        "fundamento": "fato narrado na entrevista (D1), a provar na instrução",
+        "responsavel": "Usuário de teste (exemplo)"
+      },
+      {
+        "item": "documentação SALARIOS",
+        "conclusao": "ciente: a estimativa usa o relato da cliente e a petição pede a produção da prova",
+        "fundamento": "fato narrado na entrevista (D1), a provar na instrução",
+        "responsavel": "Usuário de teste (exemplo)"
+      },
+      {
+        "item": "documentação JORNADA",
+        "conclusao": "ciente: a estimativa usa o relato da cliente e a petição pede a produção da prova",
+        "fundamento": "fato narrado na entrevista (D1), a provar na instrução",
+        "responsavel": "Usuário de teste (exemplo)"
+      }
+    ],
+    "aprovacao": {
+      "por": "Usuário de teste (exemplo)",
+      "em": "2026-11-30T12:00:00.000Z",
+      "observacoes": "pedidos conferidos com a cliente",
+      "hashContrato": "0a6bf3929866c1012a9cd38cf4ab5225945138f73676775c30b7925593d93a3d"
+    }
+  }
+}
